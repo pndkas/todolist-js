@@ -1,0 +1,17 @@
+@URL = http://localhost:9000
+
+###
+GET {{URL}}
+
+
+###
+POST 
+
+
+###
+PATCH
+
+
+###
+DELETE 
+

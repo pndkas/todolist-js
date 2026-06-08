@@ -1,0 +1,42 @@
+1. สร้าง folder and file
+backend/
+│
+├── src/
+│   ├── controllers/
+│   ├── routes/
+│   ├── models/
+│   ├── config/
+│   ├── app.js
+│   └── server.js
+│
+├── package.json
+└── .env
+
+2. npm init -y
+จะได้ package.json มา
+แล้วใน package.json เปลี่ยน "type": "module"
+
+3. install package สำหรับ Todo CRUD
+npm install express cors dotenv
+
+4. ลง prisma มาสร้าง table/ seed data
+npm i -D prisma
+npm install @prisma/client @prisma/adapter-mariadb
+npx prisma init
+(แก้ไข .env และ schema.prisma + ใส่ model User บางส่วนไว้ก่อน)
+npx prisma generate
+npx prisma db push
+
+ใน schema.prisma แก้ provider = "prisma-client-js" เพิ่ม -js
+และใน .env ถ้าใช้ mysql ต้องใส่
+PORT=8899
+DATABASE_URL="mysql://root:password@localhost:3306/cc22-fakebook"  
+
+DATABASE_USER="root" 
+DATABASE_PASSWORD="MYSQL-PASSWORD" 
+DATABASE_NAME="cc22-fakebook" 
+DATABASE_HOST="localhost" 
+DATABASE_PORT=3306
+
+ถ้าใช้ postgresql ใส่แค่
+DATABASE_URL="postgresql://postgres:PanidaKhoei-arsa09@localhost:5432/todolist"
